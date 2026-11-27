@@ -23,12 +23,12 @@ public class PollenMotor {
 
     // we create another init method as PIDF tuning works without encoding
     public void initPIDF(HardwareMap hwMap) {
-        flyWheelMotor = hwMap.get(DcMotor.class, "fly_wheel");
+        flyWheelMotor = hwMap.get(DcMotor.class, "pollen_shooter");
         flyWheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flyWheelMotor.setDirection(DcMotor.Direction.FORWARD);
     }
 
-    private double encoderCPM = 28;
+    final double ENCODER_CPM = 28;
 
     double kS, kV, kP; // need to tune these constants this week
 
@@ -44,7 +44,7 @@ public class PollenMotor {
     }
 
     public double getRPM() {
-        return (getTicksPerSec() / encoderCPM) *60;
+        return (getTicksPerSec() / ENCODER_CPM) *60;
     }
 
     public void setMotorRPM(double targetRPM) { // our target RPM - around 1000

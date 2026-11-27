@@ -3,8 +3,6 @@ package org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-
-@Disabled
 @TeleOp (name = "kPTuner", group = "TeleOP")
 public class kPTuner extends OpMode {
 
@@ -34,7 +32,13 @@ public class kPTuner extends OpMode {
             incrementIndex--;
         }
 
-        // likely may need to make it change for if balls are inside
+        if (gamepad1.triangleWasPressed()) {
+            goalRPM += 100;
+        } else if (gamepad1.xWasPressed()) {
+            goalRPM -= 100;
+        }
+
+        // likely may need to make the RPM change for if balls are inside
 
         double currentStep = increments[incrementIndex];
 
@@ -51,6 +55,7 @@ public class kPTuner extends OpMode {
         telemetry.addData("kP", "%.6", kP);
         telemetry.addData("error", error);
         telemetry.addData("RPM", pollenMotor.getRPM());
+        telemetry.addData("Goal RPM", goalRPM);
 
 
     }

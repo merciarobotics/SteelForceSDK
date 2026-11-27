@@ -4,13 +4,12 @@ import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-@Disabled
 @TeleOp (name = "kSTuner", group = "TeleOP")
 public class kSTuner extends OpMode {
 
     PollenMotor pollenMotor = new PollenMotor();
 
-    public static double kS = 0;
+    private double kS = 0; // around 0.17-0.18
 
     double[] incriments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
     int incrimentIndex = 4; // starts at 0.01
@@ -22,9 +21,9 @@ public class kSTuner extends OpMode {
 
     @Override
     public void loop() {
-        if (gamepad1.dpadRightWasPressed() && incrimentIndex < 4 ) {
+        if (gamepad1.dpadLeftWasPressed() && incrimentIndex < 4 ) {
             incrimentIndex++;
-        } else if (gamepad1.dpadLeftWasPressed() && incrimentIndex > 0) {
+        } else if (gamepad1.dpadRightWasPressed() && incrimentIndex > 0) {
             incrimentIndex--;
         }
 
@@ -35,8 +34,8 @@ public class kSTuner extends OpMode {
 
         pollenMotor.setPollenMotor(kS);
 
-        telemetry.addData("Step","%.6", currentStep);
-        telemetry.addData("kS", "%.6", kS);
+        telemetry.addData("Step","%.6f", currentStep);
+        telemetry.addData("kS", "%.6f", kS);
         telemetry.addData("RPM", pollenMotor.getRPM());
         telemetry.addData("Ticks Per Second", pollenMotor.getTicksPerSec());
 
