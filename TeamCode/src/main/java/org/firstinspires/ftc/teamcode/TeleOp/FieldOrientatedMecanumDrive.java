@@ -83,7 +83,21 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             reversePollenMotor = false;
         }
 
-        pollenMotor.setPollenMotor(gamepad1.left_trigger * pollen_motor_c);
+        boolean activatePollen = false;
+
+        if(gamepad1.left_trigger_pressed && activatePollen == false) {
+            activatePollen = true;
+        } else if (gamepad1.left_trigger_pressed && activatePollen == true) {
+            activatePollen = false;
+        }
+
+        if(activatePollen) {
+            pollenMotor.setPollenMotor(1 * pollen_motor_c);
+            if (pollenMotor.getTicksPerSec() > 500) {
+                intake.setServo(1);
+            }
+        }
+
 
         if (gamepad1.rightBumperWasReleased()) {
             nectar_motor_c = -nectar_motor_c;
@@ -96,11 +110,12 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
             // ------------- Telemetry ------------------
 
-            telemetry.addData("Pollen motor power", gamepad1.left_trigger * pollen_motor_c);
+            telemetry.addData("Pollen motor is on", activatePollen);
             telemetry.addData("Nectar motor power", gamepad1.right_trigger * nectar_motor_c);
 
             telemetry.addData("Pollen motor RPM", pollenMotor.getRPM());
             telemetry.addData("Nectar motor RPM", nectarMotor.getRPM());
+            telemetry.addData("Pollen Tick Per Sec", pollenMotor.getTicksPerSec());
 
             telemetry.addData("Reverse intake direction", reverseIntake);
             telemetry.addData("Reverse Pollen motor direction", reversePollenMotor);

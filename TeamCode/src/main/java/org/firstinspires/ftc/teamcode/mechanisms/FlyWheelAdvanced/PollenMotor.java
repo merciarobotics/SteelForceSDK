@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -23,7 +24,7 @@ public class PollenMotor {
     // we create another init method as PIDF tuning works without encoding
     public void initPIDF(HardwareMap hwMap) {
         flyWheelMotor = hwMap.get(DcMotorEx.class, "pollen_shooter");
-        flyWheelMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        flyWheelMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         flyWheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
     }
 
