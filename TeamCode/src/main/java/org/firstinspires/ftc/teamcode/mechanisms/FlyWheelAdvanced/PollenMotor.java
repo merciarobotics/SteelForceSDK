@@ -1,20 +1,19 @@
 package org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class PollenMotor {
-    private DcMotor flyWheelMotor;
+    private DcMotorEx flyWheelMotor;
 
     public void init(HardwareMap hwMap) {
-        flyWheelMotor = hwMap.get(DcMotor.class, "pollen_shooter");
+        flyWheelMotor = hwMap.get(DcMotorEx.class, "pollen_shooter");
 
-        flyWheelMotor.setDirection(DcMotor.Direction.FORWARD);
+        flyWheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
     }
 
     public void setPollenMotor(double  power) {
-        flyWheelMotor.setPower(power);
+        flyWheelMotor.setVelocity(power);
     }
 
     // --------------- PIDF Tuning Logic ------------------------
@@ -23,9 +22,9 @@ public class PollenMotor {
 
     // we create another init method as PIDF tuning works without encoding
     public void initPIDF(HardwareMap hwMap) {
-        flyWheelMotor = hwMap.get(DcMotor.class, "pollen_shooter");
-        flyWheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        flyWheelMotor.setDirection(DcMotor.Direction.FORWARD);
+        flyWheelMotor = hwMap.get(DcMotorEx.class, "pollen_shooter");
+        flyWheelMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
+        flyWheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
     }
 
     final double ENCODER_CPM = 28;
@@ -40,11 +39,11 @@ public class PollenMotor {
 
     public double getTicksPerSec() {
         // cast into a DcMotorEx class as that class has more methods than the basic DcMotor, if wanted we could just turn it into a base Dc Motor
-        return ((DcMotorEx) flyWheelMotor).getVelocity();
+        return flyWheelMotor.getVelocity();
     }
 
     public double getRPM() {
-        return (getTicksPerSec() / ENCODER_CPM) *60;
+        return (getTicksPerSec() / ENCODER_CPM) * 60;
     }
 
     public void setMotorRPM(double targetRPM) { // our target RPM - around 1000

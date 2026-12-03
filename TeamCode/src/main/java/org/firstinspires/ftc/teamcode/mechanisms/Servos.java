@@ -1,31 +1,29 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
 import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Servos {
-    private CRServo upperServo;
-    private CRServo lowerServo;
+    private CRServo pollenServo;
+    private CRServo beltServo;
 
     public void init(HardwareMap hwMap) {
 
-        upperServo = hwMap.get(CRServo.class, "Upper_Servo");
-        lowerServo = hwMap.get(CRServo.class, "Lower_Servo");
+        pollenServo = hwMap.get(CRServo.class, "Pollen_Servo");
+        beltServo = hwMap.get(CRServo.class, "Belt_Servo");
 
     }
 
-    public void setUpperServo(double power) {
-        upperServo.setPower(power);
+    public void setPollenServo(double power) {
+        pollenServo.setPower(power);
     }
 
-    public void setLowerServo(double power) {
-        lowerServo.setPower(power);
+    public void setBeltServo(double power) {
+        beltServo.setPower(power);
     }
 
     public void stopServos() {
-        upperServo.setPower(0);
-        lowerServo.setPower(0);
+        pollenServo.setPower(0);
+        beltServo.setPower(0);
     }
-
 }

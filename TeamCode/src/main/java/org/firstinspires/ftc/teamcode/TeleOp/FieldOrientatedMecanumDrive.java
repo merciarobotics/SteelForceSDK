@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.Methods.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.DriveTrain;
 import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PollenMotor;
 import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.NectarMotor;
@@ -16,6 +17,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
     PollenMotor pollenMotor = new PollenMotor();
     NectarMotor nectarMotor = new NectarMotor();
     Servos servos = new Servos();
+   Intake intake = new Intake();
 
     @Override
     public void init() {
@@ -24,6 +26,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         pollenMotor.init(hardwareMap);
         nectarMotor.init(hardwareMap);
         servos.init(hardwareMap);
+        intake.initIntake(hardwareMap);
     }
 
     double forward, strafe, rotate, multiplier;
@@ -34,7 +37,6 @@ public class FieldOrientatedMecanumDrive extends OpMode {
     boolean reverseIntake = false;
     boolean reversePollenMotor = false;
     boolean reverseNectarMotor = false;
-    boolean servoIsActive = false;
 
 
 
@@ -50,7 +52,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
         driveTrain.driveFieldRelative(forward, strafe, rotate, multiplier);
 
-        // --------------- Intake Motor Logic ----------------
+        // --------------- Intake Logic ----------------
 
 
         if (gamepad1.crossWasReleased()) {
@@ -61,26 +63,15 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         }
 
         if (gamepad1.circle) {
-            intakeMotor.setIntakePower(intake_motor_c * intakePower);
-            servos.setUpperServo(1);
-            servos.setLowerServo(1);
-            servoIsActive = true;
+            intake.fullIntake(intake_motor_c);
         } else {
-            intakeMotor.setIntakePower(0);
-            servos.stopServos();
-            servoIsActive = false;
+            intake.stopInake();
         }
 
-        // ------------------ Servo Logic -------------------------
-
-
         if (gamepad1.square) {
-            servos.setUpperServo(1);
-            servos.setLowerServo(1);
-            servoIsActive = true;
+            intake.setServo(1);
         } else {
-            servos.stopServos();
-            servoIsActive = false;
+            intake.setServo(0);
         }
 
         // --------------- Fly Wheel Motor Logic ----------------
@@ -115,7 +106,8 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             telemetry.addData("Reverse Pollen motor direction", reversePollenMotor);
             telemetry.addData("Reverse Nectar motor direction", reverseNectarMotor);
 
-            telemetry.addData("Servo state", servoIsActive);
+            telemetry.addData("Servo state", intake.getServoState());
+
         }
 
     }

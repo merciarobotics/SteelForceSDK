@@ -1,8 +1,9 @@
-package org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced;
+package org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PIDFTuning;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PollenMotor;
 
 @TeleOp (name = "kVTuner", group = "TeleOP")
 public class kVTuner extends OpMode {
