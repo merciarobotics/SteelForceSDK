@@ -23,7 +23,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
     public void init() {
         driveTrain.init(hardwareMap);
         intakeMotor.init(hardwareMap);
-        pollenMotor.init(hardwareMap);
+        pollenMotor.initPIDF(hardwareMap);
         nectarMotor.init(hardwareMap);
         servos.init(hardwareMap);
         intake.initIntake(hardwareMap);
@@ -31,7 +31,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
     double forward, strafe, rotate, multiplier;
     int intake_motor_c = 1; // constant used for revering the motor intake
-    int pollen_motor_c = 1;
+    double pollen_motor_c = 0.5;
     int nectar_motor_c = 1;
     boolean reverseIntake = false;
     boolean reversePollenMotor = false;
@@ -48,8 +48,6 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         forward = -gamepad1.left_stick_y;
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
-
-        multiplier = gamepad1.square ? 0.5 : 1;
 
         driveTrain.driveFieldRelative(forward, strafe, rotate, multiplier);
 
@@ -91,11 +89,12 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             activatePollen = false;
         }
 
-        if(activatePollen) {
+        if (activatePollen) {
             pollenMotor.setPollenMotor(pollen_motor_c);
-            if (pollenMotor.getTicksPerSec() > 500) {
-                intake.setServo(1);
-            }
+            intake.setServo(1);
+        } else {
+            pollenMotor.setPollenMotor(0);
+            intake.setServo(0);
         }
 
 

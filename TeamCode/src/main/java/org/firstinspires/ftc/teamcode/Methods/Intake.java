@@ -10,7 +10,6 @@ public class Intake {
     IntakeMotor intakeMotor = new IntakeMotor();
     Servos servos = new Servos();
     int intakePower = 1;
-    boolean reverseIntake = false;
     boolean servoState = false;
     public void initIntake(HardwareMap hwMap) {
         intakeMotor.init(hwMap);

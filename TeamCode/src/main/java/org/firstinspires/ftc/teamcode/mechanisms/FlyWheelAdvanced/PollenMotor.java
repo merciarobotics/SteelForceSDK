@@ -14,7 +14,7 @@ public class PollenMotor {
     }
 
     public void setPollenMotor(double  power) {
-        flyWheelMotor.setVelocity(power);
+        flyWheelMotor.setPower(power);
     }
 
     // --------------- PIDF Tuning Logic ------------------------
@@ -24,7 +24,7 @@ public class PollenMotor {
     // we create another init method as PIDF tuning works without encoding
     public void initPIDF(HardwareMap hwMap) {
         flyWheelMotor = hwMap.get(DcMotorEx.class, "pollen_shooter");
-        flyWheelMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        flyWheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flyWheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
     }
 
