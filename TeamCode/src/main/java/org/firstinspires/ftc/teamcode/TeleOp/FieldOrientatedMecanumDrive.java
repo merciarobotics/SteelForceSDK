@@ -31,7 +31,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
     double forward, strafe, rotate, multiplier;
     int intake_motor_c = 1; // constant used for revering the motor intake
-    double pollen_motor_c = 0.5;
+    double pollen_motor_c = 1;
     int nectar_motor_c = 1;
     boolean reverseIntake = false;
     boolean reversePollenMotor = false;
@@ -67,11 +67,11 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             intake.stopInake();
         }
 
-        if (gamepad1.square) {
-            intake.setServo(1);
-        } else {
-            intake.setServo(0);
-        }
+//        if (gamepad1.square) {
+//            intake.setServo(1);
+//        } else {
+//            intake.setServo(0);
+//        }
 
         // --------------- Fly Wheel Motor Logic ----------------
 
@@ -83,15 +83,18 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         }
 
 
-        if(gamepad1.left_trigger_pressed && !activatePollen) {
+        if(gamepad1.leftTriggerWasReleased() && !activatePollen) {
             activatePollen = true;
-        } else if (gamepad1.left_trigger_pressed && activatePollen) {
+        }
+        if (gamepad1.leftTriggerWasReleased() && activatePollen) {
             activatePollen = false;
         }
 
         if (activatePollen) {
             pollenMotor.setPollenMotor(pollen_motor_c);
-            intake.setServo(1);
+            if (pollenMotor.getRPM() > 1000) {
+                intake.setServo(1);
+            }
         } else {
             pollenMotor.setPollenMotor(0);
             intake.setServo(0);

@@ -35,7 +35,7 @@ public class Intake {
     public void setServo(double power) {
         servos.setPollenServo(power);
         servos.setBeltServo(power);
-        servoState = (power != 0);
+        servoState = true;
     }
     public boolean getServoState() {
         return servoState;
