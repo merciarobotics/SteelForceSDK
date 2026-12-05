@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Methods.Intake;
+import org.firstinspires.ftc.teamcode.RobotMethods.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.DriveTrain;
 import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PollenMotor;
 import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.NectarMotor;
@@ -16,7 +16,6 @@ public class FieldOrientatedMecanumDrive extends OpMode {
     IntakeMotor intakeMotor = new IntakeMotor();
     PollenMotor pollenMotor = new PollenMotor();
     NectarMotor nectarMotor = new NectarMotor();
-    Servos servos = new Servos();
    Intake intake = new Intake();
 
     @Override
@@ -25,7 +24,6 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         intakeMotor.init(hardwareMap);
         pollenMotor.initPIDF(hardwareMap);
         nectarMotor.init(hardwareMap);
-        servos.init(hardwareMap);
         intake.initIntake(hardwareMap);
     }
 
@@ -64,7 +62,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         if (gamepad1.circle) {
             intake.fullIntake(intake_motor_c);
         } else {
-            intake.stopInake();
+            intake.stopIntake();
         }
 
 //        if (gamepad1.square) {
@@ -77,17 +75,11 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
         if (gamepad1.leftBumperWasReleased()) {
             pollen_motor_c = -pollen_motor_c;
-            reversePollenMotor = true;
-        } else {
-            reversePollenMotor = false;
+            reversePollenMotor = !reversePollenMotor;
         }
 
-
-        if(gamepad1.leftTriggerWasReleased() && !activatePollen) {
-            activatePollen = true;
-        }
-        if (gamepad1.leftTriggerWasReleased() && activatePollen) {
-            activatePollen = false;
+        if(gamepad1.leftTriggerWasReleased()) {
+            activatePollen = !activatePollen;
         }
 
         if (activatePollen) {
@@ -100,12 +92,9 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             intake.setServo(0);
         }
 
-
         if (gamepad1.rightBumperWasReleased()) {
             nectar_motor_c = -nectar_motor_c;
-            reverseNectarMotor = true;
-        } else {
-            reverseNectarMotor = false;
+            reverseNectarMotor = !reverseNectarMotor;
         }
 
         nectarMotor.setNectarMotor(gamepad1.right_trigger * nectar_motor_c);

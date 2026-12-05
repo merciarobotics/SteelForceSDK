@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Methods;
+package org.firstinspires.ftc.teamcode.RobotMethods;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -16,16 +16,16 @@ public class Intake {
         servos.init(hwMap);
     }
 
-    public void fullIntake(int ditection) {
+    public void fullIntake(int direction) {
 
-        intakeMotor.setIntakePower(ditection * intakePower);
+        intakeMotor.setIntakePower(direction * intakePower);
         servos.setPollenServo(1);
         servos.setBeltServo(1);
         servoState = true;
 
     }
 
-    public void stopInake() {
+    public void stopIntake() {
         intakeMotor.setIntakePower(0);
         servos.setPollenServo(0);
         servos.setBeltServo(0);
