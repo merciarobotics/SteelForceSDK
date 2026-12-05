@@ -1,34 +1,25 @@
-package org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced;
+package org.firstinspires.ftc.teamcode.Mechanisms.FlyWheelAdvanced;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-public class PollenMotor {
-    private DcMotorEx flyWheelMotor;
+public class NectarMotor {
+    private DcMotor flyWheelMotortwo;
 
     public void init(HardwareMap hwMap) {
-        flyWheelMotor = hwMap.get(DcMotorEx.class, "pollen_shooter");
+        flyWheelMotortwo = hwMap.get(DcMotor.class, "nectar_shooter");
 
-        flyWheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
+        flyWheelMotortwo.setDirection(DcMotor.Direction.REVERSE);
     }
 
-    public void setPollenMotor(double  power) {
-        flyWheelMotor.setPower(power);
+    public void setNectarMotor(double  power) {
+        flyWheelMotortwo.setPower(power);
     }
 
     // --------------- PIDF Tuning Logic ------------------------
 
     // https://www.youtube.com/watch?v=KVPdbWcAyUY
-
-    // we create another init method as PIDF tuning works without encoding
-    public void initPIDF(HardwareMap hwMap) {
-        flyWheelMotor = hwMap.get(DcMotorEx.class, "pollen_shooter");
-        flyWheelMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        flyWheelMotor.setDirection(DcMotorEx.Direction.FORWARD);
-    }
-
-    final double ENCODER_CPM = 28;
 
     double kS, kV, kP; // need to tune these constants this week
 
@@ -38,13 +29,22 @@ public class PollenMotor {
     kP (constant proportional) is a proportional constant where the further away from our target RPM brings us closer
      */
 
+    private double encoderCPM = 28;
+
+    // we create another init method as PIDF tuning works without encoding
+    public void initPIDF(HardwareMap hwMap) {
+        flyWheelMotortwo = hwMap.get(DcMotorEx.class, "fly_wheel");
+        flyWheelMotortwo.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        flyWheelMotortwo.setDirection(DcMotor.Direction.FORWARD);
+    }
+
     public double getTicksPerSec() {
         // cast into a DcMotorEx class as that class has more methods than the basic DcMotor, if wanted we could just turn it into a base Dc Motor
-        return flyWheelMotor.getVelocity();
+        return ((DcMotorEx) flyWheelMotortwo).getVelocity();
     }
 
     public double getRPM() {
-        return (getTicksPerSec() / ENCODER_CPM) * 60;
+        return (getTicksPerSec() / encoderCPM) *60;
     }
 
     public void setMotorRPM(double targetRPM) { // our target RPM - around 1000
@@ -55,7 +55,9 @@ public class PollenMotor {
         double power = feedForward + feedBack;
 
 
-        setPollenMotor(power);
+        setNectarMotor(power);
     }
+
+
 
 }
