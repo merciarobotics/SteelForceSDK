@@ -1,15 +1,15 @@
-package org.firstinspires.ftc.teamcode.TeleOp;
+package org.firstinspires.ftc.teamcode.teleOp;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.Servos;
-import org.firstinspires.ftc.teamcode.Mechanisms.DriveTrain;
-import org.firstinspires.ftc.teamcode.Mechanisms.FlyWheelAdvanced.PollenMotor;
-import org.firstinspires.ftc.teamcode.Mechanisms.FlyWheelAdvanced.NectarMotor;
-import org.firstinspires.ftc.teamcode.Mechanisms.IntakeMotor;
+import org.firstinspires.ftc.teamcode.mechanisms.Servos;
+import org.firstinspires.ftc.teamcode.mechanisms.DriveTrain;
+import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PollenMotor;
+import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.NectarMotor;
+import org.firstinspires.ftc.teamcode.mechanisms.IntakeMotor;
 
-@TeleOp(name = "Field Orientated Mecanum Drive", group = "TeleOp")
+@TeleOp
 public class FieldOrientatedMecanumDrive extends OpMode {
     DriveTrain driveTrain = new DriveTrain();
     IntakeMotor intakeMotor = new IntakeMotor();
@@ -30,6 +30,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
     int intake_motor_c = 1;
     int pollen_motor_c = 1;
     int nectar_motor_c = 1;
+    int pollenMotorTargetRPM = 2800;
     boolean reverseIntake = false;
     boolean reversePollenMotor = false;
     boolean reverseNectarMotor = false;
@@ -81,8 +82,11 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             activatePollen = !activatePollen;
         }
 
+        if (gamepad1.dpadDownWasPressed()) { pollenMotorTargetRPM -=10; }
+        if (gamepad1.dpadUpWasPressed()) { pollenMotorTargetRPM += 10; }
+
         if (activatePollen) {
-            pollenMotor.setPollenMotor(pollen_motor_c);
+            pollenMotor.setMotorRPM(pollenMotorTargetRPM *pollen_motor_c);
             if (pollenMotor.getRPM() > 1000) {
                 servos.setPollenServo(1);
                 servos.setBeltServo(1);
@@ -109,6 +113,8 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
         telemetry.addData("Pollen motor RPM", pollenMotor.getRPM());
         telemetry.addData("Pollen Tick Per Sec", pollenMotor.getTicksPerSec());
+        telemetry.addData("Pollen motor TargetRPM" , pollenMotorTargetRPM);
+
         telemetry.addData("Nectar motor RPM", nectarMotor.getRPM());
 
         telemetry.addData("Reverse Pollen motor direction", reversePollenMotor);

@@ -1,23 +1,23 @@
-package org.firstinspires.ftc.teamcode.Mechanisms.FlyWheelAdvanced.PIDFTuning;
+package org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PIDFTuning;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.Mechanisms.FlyWheelAdvanced.PollenMotor;
+import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PollenMotor;
 
-@TeleOp (name = "kPTuner", group = "TeleOP")
+@TeleOp
 public class kPTuner extends OpMode {
 
     PollenMotor pollenMotor = new PollenMotor();
 
-    public static double kS =  0.0;
-    public double kV = 0.0;
+    public static double kS =  0.1305;
+    public double kV = 0.000168;
     public double kP = 0.0;
 
     // NAME THE VARIABLES BETTER (after scrimmage, I better see these changed and understandable)
 
-    double[] increments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
-    int incrementIndex = 2; // starts at 0.0001
+    double[] incriments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
+    int incrimentIndex = 2; // starts at 0.0001
 
     public double goalRPM = 1000;
 
@@ -28,11 +28,13 @@ public class kPTuner extends OpMode {
 
     @Override
     public void loop() {
-        if (gamepad1.dpadRightWasPressed() && incrementIndex < 4 ) {
-            incrementIndex++;
-        } else if (gamepad1.dpadLeftWasPressed() && incrementIndex > 0) {
-            incrementIndex--;
+        if (gamepad1.dpadRightWasPressed() && incrimentIndex < 4 ) {
+            incrimentIndex++;
+        } else if (gamepad1.dpadLeftWasPressed() && incrimentIndex > 0) {
+            incrimentIndex--;
         }
+
+        double currentStep = incriments[incrimentIndex];
 
         if (gamepad1.triangleWasPressed()) {
             goalRPM += 100;
@@ -40,12 +42,11 @@ public class kPTuner extends OpMode {
             goalRPM -= 100;
         }
 
-        // likely may need to make the RPM change for if balls are inside
+        if (gamepad1.dpadUpWasPressed()) { kP += currentStep; }
+        if (gamepad1.dpadDownWasPressed()) { kP -= currentStep; }
 
-        double currentStep = increments[incrementIndex];
-
-        if (gamepad1.dpadUpWasPressed()) { kV += currentStep; }
-        if (gamepad1.dpadDownWasPressed()) { kV -= currentStep; }
+        if (gamepad1.aWasPressed()) { goalRPM = 900; }
+        if (gamepad1.bWasPressed()) { goalRPM = 1500; }
 
         double feedForward = (kV * goalRPM) + kS;
         double error = goalRPM - pollenMotor.getRPM();
@@ -53,8 +54,8 @@ public class kPTuner extends OpMode {
 
         pollenMotor.setPollenMotor(feedForward + feedBack);
 
-        telemetry.addData("Step","%.6", currentStep);
-        telemetry.addData("kP", "%.6", kP);
+        telemetry.addData("Step","%.6f", currentStep);
+        telemetry.addData("kP", "%.6f", kP);
         telemetry.addData("error", error);
         telemetry.addData("RPM", pollenMotor.getRPM());
         telemetry.addData("Goal RPM", goalRPM);
