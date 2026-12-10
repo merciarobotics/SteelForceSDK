@@ -1,15 +1,14 @@
 package org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PIDFTuning;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.PollenMotor;
+import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.NectarMotor;
 
 @TeleOp
 public class kSTuner extends OpMode {
 
-    PollenMotor pollenMotor = new PollenMotor();
+    NectarMotor flyWheelMotor = new NectarMotor();
 
     private double kS = 0; // around 0.17-0.18
 
@@ -18,7 +17,7 @@ public class kSTuner extends OpMode {
 
     @Override
     public void init() {
-        pollenMotor.initPIDF(hardwareMap);
+        flyWheelMotor.initPIDF(hardwareMap);
     }
 
     @Override
@@ -34,12 +33,12 @@ public class kSTuner extends OpMode {
         if (gamepad1.dpadUpWasPressed()) { kS += currentStep; }
         if (gamepad1.dpadDownWasPressed()) { kS -= currentStep; }
 
-        pollenMotor.setPollenMotor(kS);
+        flyWheelMotor.setNectarMotor(kS);
 
         telemetry.addData("Step","%.6f", currentStep);
         telemetry.addData("kS", "%.6f", kS);
-        telemetry.addData("RPM", pollenMotor.getRPM());
-        telemetry.addData("Ticks Per Second", pollenMotor.getTicksPerSec());
+        telemetry.addData("RPM", flyWheelMotor.getRPM());
+        telemetry.addData("Ticks Per Second", flyWheelMotor.getTicksPerSec());
 
 
 
