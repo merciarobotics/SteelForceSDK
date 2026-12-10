@@ -2,15 +2,23 @@ package org.firstinspires.ftc.teamcode.mechanisms;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+import com.qualcomm.robotcore.hardware.Servo;
 
 public class Servos {
     private CRServo pollenServo;
     private CRServo beltServo;
+    public CRServo nectarServo;
+
+    public Servo armServo;
 
     public void init(HardwareMap hwMap) {
 
         pollenServo = hwMap.get(CRServo.class, "Pollen_Servo");
         beltServo = hwMap.get(CRServo.class, "Belt_Servo");
+        nectarServo = hwMap.get(CRServo.class, "Nectar_Servo");
+
+        armServo = hwMap.get(Servo.class, "Arm_Servo");
+        armServo.setDirection(Servo.Direction.FORWARD);
 
     }
 
@@ -22,8 +30,12 @@ public class Servos {
         beltServo.setPower(power);
     }
 
-    public void stopServos() {
-        pollenServo.setPower(0);
-        beltServo.setPower(0);
+    public void setNectarServo(double power) {
+        nectarServo.setPower(power);
     }
+
+    public void setArmServo(double rotation) {
+        armServo.setPosition(1);
+    }
+
 }

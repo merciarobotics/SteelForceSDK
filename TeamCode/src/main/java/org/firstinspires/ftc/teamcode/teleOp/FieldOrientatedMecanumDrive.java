@@ -30,11 +30,13 @@ public class FieldOrientatedMecanumDrive extends OpMode {
     int intake_motor_c = 1;
     int pollen_motor_c = 1;
     int nectar_motor_c = 1;
-    int pollenMotorTargetRPM = 2800;
+    int pollenMotorTargetRPM = 2850;
+    int nectarMotorTargetRPM;
     boolean reverseIntake = false;
     boolean reversePollenMotor = false;
     boolean reverseNectarMotor = false;
     boolean activatePollen = false;
+    boolean activateNectar = false;
     boolean servoState = false;
 
 
@@ -87,7 +89,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
         if (activatePollen) {
             pollenMotor.setMotorRPM(pollenMotorTargetRPM *pollen_motor_c);
-            if (pollenMotor.getRPM() > 1000) {
+            if (pollenMotor.getRPM() > 2000) {
                 servos.setPollenServo(1);
                 servos.setBeltServo(1);
                 servoState = true;
@@ -106,21 +108,34 @@ public class FieldOrientatedMecanumDrive extends OpMode {
 
         nectarMotor.setNectarMotor(gamepad1.right_trigger * nectar_motor_c);
 
+        if (activateNectar) {
+            nectarMotor.setMotorRPM(nectarMotorTargetRPM *pollen_motor_c);
+            if (nectarMotor.getRPM() > 2000) {
+                servos.setNectarServo(1);
+                servoState = true;
+            }
+        } else {
+            pollenMotor.setPollenMotor(0);
+            servos.setNectarServo(0);
+            servoState = false;
+        }
+
         // ------------- Telemetry ------------------
 
         telemetry.addData("Pollen motor state", activatePollen);
-        telemetry.addData("Nectar motor power", gamepad1.right_trigger * nectar_motor_c);
-
         telemetry.addData("Pollen motor RPM", pollenMotor.getRPM());
         telemetry.addData("Pollen Tick Per Sec", pollenMotor.getTicksPerSec());
         telemetry.addData("Pollen motor TargetRPM" , pollenMotorTargetRPM);
 
+        telemetry.addData("Nectar motor stater", activateNectar);
         telemetry.addData("Nectar motor RPM", nectarMotor.getRPM());
+        telemetry.addData("Nectar Tick Per Sec", nectarMotor.getTicksPerSec());
+        telemetry.addData("Nectar motor target RPM", nectarMotorTargetRPM);
 
         telemetry.addData("Reverse Pollen motor direction", reversePollenMotor);
         telemetry.addData("Reverse Nectar motor direction", reverseNectarMotor);
-
         telemetry.addData("Reverse intake direction", reverseIntake);
+        
         telemetry.addData("Servo state", servoState);
 
         }
