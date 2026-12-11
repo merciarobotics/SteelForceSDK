@@ -22,21 +22,22 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         driveTrain.init(hardwareMap);
         intakeMotor.init(hardwareMap);
         pollenMotor.initPIDF(hardwareMap);
-        nectarMotor.init(hardwareMap);
+        nectarMotor.initPIDF(hardwareMap);
         servos.init(hardwareMap);
     }
 
-    double forward, strafe, rotate, multiplier;
+    double forward, strafe, rotate;
     int intake_motor_c = 1;
     int pollen_motor_c = 1;
     int nectar_motor_c = 1;
-    int pollenMotorTargetRPM = 2850;
-    int nectarMotorTargetRPM;
+    int pollenMotorTargetRPM = 2730;
+    int nectarMotorTargetRPM = 2700;
     boolean reverseIntake = false;
     boolean reversePollenMotor = false;
     boolean reverseNectarMotor = false;
     boolean activatePollen = false;
     boolean activateNectar = false;
+    boolean activateArmServo = false;
     boolean servoState = false;
 
 
@@ -48,7 +49,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
 
-        driveTrain.driveFieldRelative(forward, strafe, rotate, multiplier);
+        driveTrain.drive(forward, strafe, rotate);
 
         // --------------- Intake Logic ----------------
 
@@ -64,6 +65,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             intakeMotor.setIntakePower(intake_motor_c);
             servos.setPollenServo(1);
             servos.setBeltServo(1);
+            servos.setNectarServo(1);
             servoState = true;
         } else {
             intakeMotor.setIntakePower(0);
@@ -72,7 +74,11 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             servoState = false;
         }
 
-        if (gamepad1.square){
+        if(gamepad1.squareWasReleased()) {
+            activateArmServo = !activateArmServo;
+        }
+
+        if (activateArmServo){
             servos.setArmServo(1);
             servoState = true;
         } else {
@@ -92,12 +98,15 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             activatePollen = !activatePollen;
         }
 
-        if (gamepad1.dpadDownWasPressed()) { pollenMotorTargetRPM -=10; }
-        if (gamepad1.dpadUpWasPressed()) { pollenMotorTargetRPM += 10; }
+        if (gamepad1.dpadUpWasReleased()) { pollenMotorTargetRPM +=10; }
+        if (gamepad1.dpadDownWasReleased()) { pollenMotorTargetRPM -= 10; }
+
+        if (gamepad1.dpadRightWasReleased()) { nectarMotorTargetRPM +=10; }
+        if (gamepad1.dpadLeftWasReleased()) { nectarMotorTargetRPM -= 10; }
 
         if (activatePollen) {
             pollenMotor.setMotorRPM(pollenMotorTargetRPM *pollen_motor_c);
-            if (pollenMotor.getRPM() > 2000) {
+            if (pollenMotor.getRPM() > 1000) {
                 servos.setPollenServo(1);
                 servos.setBeltServo(1);
                 servoState = true;
@@ -119,13 +128,13 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         }
 
         if (activateNectar) {
-            nectarMotor.setMotorRPM(nectarMotorTargetRPM *pollen_motor_c);
-            if (nectarMotor.getRPM() > 2000) {
+            nectarMotor.setMotorRPM(nectarMotorTargetRPM * nectar_motor_c);
+            if (nectarMotor.getRPM() > 1000) {
                 servos.setNectarServo(1);
                 servoState = true;
             }
         } else {
-            pollenMotor.setPollenMotor(0);
+            nectarMotor.setNectarMotor(0);
             servos.setNectarServo(0);
             servoState = false;
         }
@@ -137,7 +146,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         telemetry.addData("Pollen Tick Per Sec", pollenMotor.getTicksPerSec());
         telemetry.addData("Pollen motor TargetRPM" , pollenMotorTargetRPM);
 
-        telemetry.addData("Nectar motor stater", activateNectar);
+        telemetry.addData("Nectar motor state", activateNectar);
         telemetry.addData("Nectar motor RPM", nectarMotor.getRPM());
         telemetry.addData("Nectar Tick Per Sec", nectarMotor.getTicksPerSec());
         telemetry.addData("Nectar motor target RPM", nectarMotorTargetRPM);
@@ -147,6 +156,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         telemetry.addData("Reverse intake direction", reverseIntake);
 
         telemetry.addData("Servo state", servoState);
+        telemetry.addData("Activate Arm Servo", activateArmServo);
 
         }
 

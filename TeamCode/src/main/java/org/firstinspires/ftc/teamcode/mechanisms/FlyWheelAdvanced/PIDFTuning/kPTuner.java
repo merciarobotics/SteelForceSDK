@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.FlyWheelAdvanced.NectarMotor;
 @TeleOp
 public class kPTuner extends OpMode {
 
-    NectarMotor nectarMotor = new NectarMotor();
+    NectarMotor flyWheelMotor = new NectarMotor();
 
     public static double kS =  0.1305;
     public double kV = 0.000168;
@@ -23,7 +23,7 @@ public class kPTuner extends OpMode {
 
     @Override
     public void init() {
-        nectarMotor.initPIDF(hardwareMap);
+        flyWheelMotor.initPIDF(hardwareMap);
     }
 
     @Override
@@ -49,15 +49,15 @@ public class kPTuner extends OpMode {
         if (gamepad1.bWasPressed()) { goalRPM = 1500; }
 
         double feedForward = (kV * goalRPM) + kS;
-        double error = goalRPM - nectarMotor.getRPM();
+        double error = goalRPM - flyWheelMotor.getRPM();
         double feedBack = error * kP;
 
-        nectarMotor.setNectarMotor(feedForward + feedBack);
+        flyWheelMotor.setNectarMotor(feedForward + feedBack);
 
         telemetry.addData("Step","%.6f", currentStep);
         telemetry.addData("kP", "%.6f", kP);
         telemetry.addData("error", error);
-        telemetry.addData("RPM", nectarMotor.getRPM());
+        telemetry.addData("RPM", flyWheelMotor.getRPM());
         telemetry.addData("Goal RPM", goalRPM);
 
 

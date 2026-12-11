@@ -25,7 +25,7 @@ public class MecanumDrive extends OpMode {
             restoring the thread’s interrupted status and exiting the current method if interrupted.
             */
 
-            driveTrain.drive(1,0, 0, 1);
+            driveTrain.drive(1,0, 0);
 
             try {
                 Thread.sleep(2000);
@@ -34,7 +34,7 @@ public class MecanumDrive extends OpMode {
                 return;
             }
 
-            driveTrain.drive(0,0, 0, 1);
+            driveTrain.drive(0,0, 0);
 
             try {
                 Thread.sleep(500);
@@ -43,7 +43,7 @@ public class MecanumDrive extends OpMode {
                 return;
             }
 
-            driveTrain.drive(-1,0,0,1);
+            driveTrain.drive(-1,0,0);
 
             try {
                 Thread.sleep(2000);
@@ -52,7 +52,7 @@ public class MecanumDrive extends OpMode {
                 return;
             }
 
-            driveTrain.drive(0,0,0,0);
+            driveTrain.drive(0,0,0);
 
             completed = true;
         }

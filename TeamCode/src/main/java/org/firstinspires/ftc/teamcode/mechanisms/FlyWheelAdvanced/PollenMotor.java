@@ -32,7 +32,6 @@ public class PollenMotor {
 
     double kS = 0.1305;
     double kV = 0.000168;
-
     double kP = 0.000330;
 
     /*

@@ -18,6 +18,7 @@ public class Servos {
 
         armServo = hwMap.get(Servo.class, "Arm_Servo");
         armServo.setDirection(Servo.Direction.FORWARD);
+        armServo.scaleRange(0.0, 1.0);
 
     }
 
@@ -34,7 +35,7 @@ public class Servos {
     }
 
     public void setArmServo(double rotation) {
-        armServo.setPosition(1);
+        armServo.setPosition(rotation);
     }
 
 }
