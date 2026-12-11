@@ -72,6 +72,14 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             servoState = false;
         }
 
+        if (gamepad1.square){
+            servos.setArmServo(1);
+            servoState = true;
+        } else {
+            servos.setArmServo(0);
+            servoState = false;
+        }
+
 
         // --------------- Fly Wheel Motor Logic ----------------
 
@@ -106,7 +114,9 @@ public class FieldOrientatedMecanumDrive extends OpMode {
             reverseNectarMotor = !reverseNectarMotor;
         }
 
-        nectarMotor.setNectarMotor(gamepad1.right_trigger * nectar_motor_c);
+        if(gamepad1.rightTriggerWasReleased()) {
+            activateNectar = !activateNectar;
+        }
 
         if (activateNectar) {
             nectarMotor.setMotorRPM(nectarMotorTargetRPM *pollen_motor_c);
@@ -135,7 +145,7 @@ public class FieldOrientatedMecanumDrive extends OpMode {
         telemetry.addData("Reverse Pollen motor direction", reversePollenMotor);
         telemetry.addData("Reverse Nectar motor direction", reverseNectarMotor);
         telemetry.addData("Reverse intake direction", reverseIntake);
-        
+
         telemetry.addData("Servo state", servoState);
 
         }

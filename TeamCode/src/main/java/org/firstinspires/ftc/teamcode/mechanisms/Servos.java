@@ -7,9 +7,8 @@ import com.qualcomm.robotcore.hardware.Servo;
 public class Servos {
     private CRServo pollenServo;
     private CRServo beltServo;
-    public CRServo nectarServo;
-
-    public Servo armServo;
+    private CRServo nectarServo;
+    private Servo armServo;
 
     public void init(HardwareMap hwMap) {
 
