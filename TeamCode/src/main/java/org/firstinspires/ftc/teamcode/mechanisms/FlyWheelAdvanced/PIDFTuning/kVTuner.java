@@ -10,12 +10,12 @@ public class kVTuner extends OpMode {
     NectarMotor flyWheelMotor = new NectarMotor();
 
     int targetRPM = 1000;
-    public static double kS =  0.1305;
+    public static double kS =  0.097843;
     public double kV = 0.0;
     double[] incriments = {0.000001, 0.00001, 0.0001, 0.001, 0.01};
     int incrimentIndex = 2; // starts at 0.0001
 
-    public double goalRPM = 900;
+    public double goalRPM = 2000;
 
     @Override
     public void init() {
@@ -35,7 +35,7 @@ public class kVTuner extends OpMode {
         if (gamepad1.dpadUpWasPressed()) { kV += currentStep; }
         if (gamepad1.dpadDownWasPressed()) { kV -= currentStep; }
 
-        if (gamepad1.aWasPressed()) { goalRPM = 900; }
+        if (gamepad1.aWasPressed()) { goalRPM = 2500; }
         if (gamepad1.bWasPressed()) { goalRPM = 1500; }
 
         double power = (kV * goalRPM) + kS;

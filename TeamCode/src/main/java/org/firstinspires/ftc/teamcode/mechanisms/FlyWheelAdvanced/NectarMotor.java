@@ -30,9 +30,9 @@ public class NectarMotor {
     }
 
     final double ENCODER_CPM = 28;
-    double kS = 0.1305;
-    double kV = 0.000168;
-    double kP = 0.000330;
+    double kS = 0.097843;
+    double kV = 0.000188;
+    double kP = 0.000337 ;
 
     /*
     kS (constant static) is the amount of voltage needed to initially get past the static friction
